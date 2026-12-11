@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #080808;
+  --bg-secondary: #111111;
+  --bg-card: #171717;
+  --accent-primary: #FF6B2C;
+  --accent-secondary: #FF8A45;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A1A1A1;
+  --border-subtle: #292929;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #080808;
+    color: #F5F5F5;
+  }
+
+  body {
+    background-color: #080808;
+    color: #F5F5F5;
+    font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: rgba(255, 107, 44, 0.35);
+    color: #F5F5F5;
+  }
+}
+
+/* Custom Marquee Keyframes for Animated Typography & Parallel Project Carousels */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes shiny-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left var(--marquee-duration, 32s) linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right var(--marquee-duration, 38s) linear infinite;
+}
+
+.marquee-pause-on-hover:hover .animate-marquee-left,
+.marquee-pause-on-hover:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+.shiny-btn-glint {
+  animation: shiny-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Hyperiux-inspired rotating conic-gradient border & masked dot-pattern shiny button */
+@property --shiny-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes shiny-border-spin {
+  to {
+    --shiny-angle: 360deg;
+  }
+}
+
+.hyperiux-shiny-border {
+  background: conic-gradient(
+    from var(--shiny-angle),
+    transparent 15%,
+    #ff6b2c 35%,
+    #ffb07a 50%,
+    #ff6b2c 65%,
+    transparent 85%
+  );
+  animation: shiny-border-spin 3.4s linear infinite;
+}
+
+.hyperiux-dot-mask {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 8px 8px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+}
+
+/* Subtle noise texture overlay */
+.bg-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .shiny-btn-glint,
+  .hyperiux-shiny-border {
+    animation: none !important;
+  }
+}
